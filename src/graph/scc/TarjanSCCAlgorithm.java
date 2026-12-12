@@ -36,11 +36,12 @@ public class TarjanSCCAlgorithm {
         //Tarjan algo
         int[] disc = new int[n]; //discovery time of each node - when was this node first discovered?
         int[] low = new int[n]; //lowest discovery time reachable - the lowest/smallest discovery time reachable from u
-        Stack<Integer> stack = new Stack<>();
-        boolean[] inStack = new boolean[n];
 
         Arrays.fill(disc, -1); //no node is discovered initially
         Arrays.fill(low, -1);
+
+        Stack<Integer> stack = new Stack<>();
+        boolean[] inStack = new boolean[n];
 
         List<List<Integer>> result = new ArrayList<>();
         int[] timer = new int[1];
