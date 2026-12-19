@@ -13,7 +13,7 @@ public class NetworkDelayTime {
 
     public int networkDelayTime(int[][] times, int n, int k)
     {
-        //initialize graph
+        //initialize graph ad adj. list
         Map<Integer, List<Edge>> graph = new HashMap<>();
         for(int i=1; i<=n; i++){
             graph.put(i, new ArrayList<>());
@@ -29,7 +29,7 @@ public class NetworkDelayTime {
         }
 
         //dijkstra algo
-        PriorityQueue<State> minheap = new PriorityQueue<>( (a,b) -> a.dist - b.dist); //always process the node with the smallest known distance first
+        PriorityQueue<State> minheap = new PriorityQueue<>( (a,b) -> Integer.compare(a.dist, b.dist)); //always process the node with the smallest known distance first
         minheap.offer(new State(k, 0)); //starting node
 
         int[] dist = new int[n+1]; //dist[i] = shortest time for node i to receive signal
