@@ -18,12 +18,22 @@ public class UnionFind {
     //Time : O(α(n)) amortized → ~O(1)
     public int find(int x)
     {
+        //check whether the current node is itself the root, if yes, we have found the ultimate root, otherwise move upward in the tree
         if(parent[x] != x){
             parent[x] = find(parent[x]); //path compression:directly connect node to root to keep tree flat efficient find() operations
         }
 
         return parent[x]; //returns top most parent
     }
+
+    //FYI : while loop instead of recursion
+    /*public int find(int x) {
+        while (parent[x] != x) {
+            parent[x] = parent[parent[x]];
+            x = parent[x];
+        }
+        return x;
+    }*/
 
     //Time : O(α(n)) amortized → ~O(1)
     public boolean union(int x, int y)

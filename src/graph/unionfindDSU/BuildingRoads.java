@@ -67,19 +67,19 @@ public class BuildingRoads {
 
         int minRoadsRequired = components - 1;
 
-        List<Integer> componentRoot = new ArrayList<>();
+        List<Integer> componentRoots = new ArrayList<>();
 
         for(int i=1; i<=n; i++){
             if(i == uf.find(i)){ //every root represents one connected component
-                componentRoot.add(i);
+                componentRoots.add(i);
             }
         }
 
         List<int[]> result = new ArrayList<>();
 
-        for(int i=0; i<componentRoot.size()-1; i++){
-            int u = componentRoot.get(i);
-            int v = componentRoot.get(i+1);
+        for(int i=0; i<componentRoots.size()-1; i++){
+            int u = componentRoots.get(i);
+            int v = componentRoots.get(i+1);
 
             //build road between u and v
             result.add(new int[]{u, v});

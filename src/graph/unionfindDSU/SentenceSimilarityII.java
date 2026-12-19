@@ -34,28 +34,28 @@ public class SentenceSimilarityII {
         }
 
         //first make one pass over similar words and give every word an ID, as DSU works with integers.
-        Map<String, Integer> wordId = new HashMap<>();
+        Map<String, Integer> wordToIdMap = new HashMap<>();
         int id = 0;
 
         for(String[] pair : similarPairs){ //time : O(similarPairs length) = O(p)
 
             String word1 = pair[0];
-            if(!wordId.containsKey(word1)){
-                wordId.put(word1, id++);
+            if(!wordToIdMap.containsKey(word1)){
+                wordToIdMap.put(word1, id++);
             }
 
             String word2 = pair[1];
-            if(!wordId.containsKey(word2)){
-                wordId.put(word2, id++);
+            if(!wordToIdMap.containsKey(word2)){
+                wordToIdMap.put(word2, id++);
             }
         }
 
         //now we know all unique words
         //initialize DSU for all unique words, time: O(unique words) = O(w)
-        UnionFind uf = new UnionFind(wordId.size());
+        UnionFind uf = new UnionFind(wordToIdMap.size());
 
         for(String[] pair : similarPairs){ //time : O(p)
-            uf.union(wordId.get(pair[0]), wordId.get(pair[1])); //union similar words - O(a(n)) ~ O(1)
+            uf.union(wordToIdMap.get(pair[0]), wordToIdMap.get(pair[1])); //union similar words - O(a(n)) ~ O(1)
         }
 
         //iterate over sentence
@@ -69,11 +69,11 @@ public class SentenceSimilarityII {
             }
 
             //handle unseen words
-            if(!wordId.containsKey(word1) || !wordId.containsKey(word2)){
+            if(!wordToIdMap.containsKey(word1) || !wordToIdMap.containsKey(word2)){
                 return false;
             }
 
-            if(uf.find(wordId.get(word1)) != uf.find(wordId.get(word2))){ //time : O(a(n)) ~ O(1)
+            if(uf.find(wordToIdMap.get(word1)) != uf.find(wordToIdMap.get(word2))){ //time : O(a(n)) ~ O(1)
                 return false; //word1 and word2 don't belong to same component of similar words
             }
         }
