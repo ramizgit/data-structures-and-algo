@@ -48,22 +48,35 @@ public class ParallelCoursesWithLimitedMachines {
         int currentTime = 0;
         int completedJobs = 0;
 
+        /*
+        Why while (completedJobs < n)?
+        Because we want to continue scheduling until all jobs have completed.
+
+        There are two possible outcomes:
+        1. completedJobs == n: All jobs were successfully scheduled and completed.
+        2. busyMachines.isEmpty() while jobs remain: No job can run and no job is ready, so a cycle exists.
+         */
         while (completedJobs < n) {
 
             // Assign eligible jobs to available machines.
-            while (!topoQueue.isEmpty() && !availableMachines.isEmpty()) {
-                int job = topoQueue.poll();
+            while (!topoQueue.isEmpty() && //eligible job are present in the topo queue
+                    !availableMachines.isEmpty() //machines are also available
+            )
+            {
+                //assign eligible job to available machines
+                int jobId = topoQueue.poll();
                 int machineId = availableMachines.poll();
-                int finishTime = currentTime + processingTime[job];
-                busyMachines.offer(new Machine(machineId, finishTime, job));
+                int finishTime = currentTime + processingTime[jobId];
+                busyMachines.offer(new Machine(machineId, jobId, finishTime));
             }
 
             // No running jobs and no eligible jobs means a cycle exists.
-            if (busyMachines.isEmpty()) {
+            if (busyMachines.isEmpty() && topoQueue.isEmpty()) {
                 return -1;
             }
 
             // Advance time to the next machine completion.
+            //we don't want to advance time one unit at a time. We want to jump directly to the next event: a job completion.
             currentTime = busyMachines.peek().finishTime;
 
             //free machines whose jobs have completed
@@ -77,7 +90,7 @@ public class ParallelCoursesWithLimitedMachines {
                 availableMachines.offer(machine.machineId);
 
                 // Unlock dependent jobs.
-                for (int neighbour : graph.get(machine.runningJob)) {
+                for (int neighbour : graph.get(machine.jobId)) {
                     indegree[neighbour]--;
 
                     if (indegree[neighbour] == 0) {
@@ -92,13 +105,13 @@ public class ParallelCoursesWithLimitedMachines {
 
     static class Machine {
         int machineId;
+        int jobId;
         int finishTime;
-        int runningJob;
 
-        Machine(int machineId, int finishTime, int runningJob) {
+        Machine(int machineId, int jobId, int finishTime) {
             this.machineId = machineId;
+            this.jobId = jobId;
             this.finishTime = finishTime;
-            this.runningJob = runningJob;
         }
     }
 }
