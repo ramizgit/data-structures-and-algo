@@ -1,4 +1,4 @@
-package consistenthashing.grid.bfs;
+package grid.bfs;
 
 import java.util.ArrayDeque;
 import java.util.Queue;
