@@ -135,6 +135,7 @@ public class CriticalInfrastructureNetwork {
                 // Non-root articulation point condition
                 if (parent != -1 && low[neighbour] >= disc[node]) {
                     //If my child's subtree cannot escape above me, removing me disconnects that subtree.
+                    //it means no back edge, child needs to via the current node, hence this 'node' is critical point (cut vertex)
                     articulationPoint[node] = true;
                 }
 
