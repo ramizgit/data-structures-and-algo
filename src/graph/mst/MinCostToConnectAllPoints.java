@@ -1,4 +1,4 @@
-package consistenthashing.graph.mst;
+package graph.mst;
 
 import java.util.*;
 

@@ -41,7 +41,7 @@ public class PrimsMST {
         }
 
         //prims algo
-        PriorityQueue<State> pq = new PriorityQueue<>((a, b) -> a.weight - b.weight); // Always process the node that can be connected to the MST with minimum edge cost.
+        PriorityQueue<State> pq = new PriorityQueue<>((a, b) -> a.cost - b.cost); // Always process the node that can be connected to the MST with minimum edge cost.
         pq.offer(new State(0, 0)); //starting point
 
         boolean[] visited = new boolean[n];
@@ -59,7 +59,7 @@ public class PrimsMST {
 
             //add to MST
             visited[curr.node] = true; //prims marks visited only when the minimum-cost entry is extracted from the priority queue (dequeued), in contrary to normal bfs which mark visited when discovered (enqueued).
-            totalCost += curr.weight;
+            totalCost += curr.cost;
             nodeCount++; //increase node count, as prims is node-driven algorithm
 
             //early exit
@@ -90,11 +90,11 @@ public class PrimsMST {
 
     static class State{
         int node;
-        int weight;
+        int cost;
 
-        State(int node, int weight) {
+        State(int node, int cost) {
             this.node = node;
-            this.weight = weight;
+            this.cost = cost;
         }
     }
 }
