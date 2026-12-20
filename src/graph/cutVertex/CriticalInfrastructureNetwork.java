@@ -39,7 +39,129 @@ Requirements
 - Aim for O(N + M) time complexity.
  */
 
+import java.util.*;
+
 public class CriticalInfrastructureNetwork {
 
-    //todo : implement
+    /*
+    Time Complexity:
+    - Graph construction : O(V + E)
+    - Articulation DFS   : O(V + E)
+    Overall              : O(V + E)
+
+    Space Complexity:
+    - Graph              : O(V + E)
+    - disc[], low[]      : O(V)
+    - Recursion stack    : O(V)
+    Overall              : O(V + E)
+    */
+
+    public List<Integer> findArticulationPoints(int n, int[][] edges) {
+
+        // Initialize graph as adjacency list
+        Map<Integer, List<Integer>> graph = new HashMap<>();
+
+        for (int i = 0; i < n; i++) {
+            graph.put(i, new ArrayList<>());
+        }
+
+        // Populate undirected edges
+        for (int[] edge : edges) {
+            int u = edge[0];
+            int v = edge[1];
+
+            graph.get(u).add(v);
+            graph.get(v).add(u);
+        }
+
+        // Tarjan DFS concepts
+        int[] disc = new int[n];
+        int[] low = new int[n];
+
+        Arrays.fill(disc, -1);
+        Arrays.fill(low, -1);
+
+        boolean[] articulationPoint = new boolean[n];
+
+        int[] timer = new int[1];
+
+        // Handle disconnected graphs as well
+        for (int i = 0; i < n; i++) {
+            if (disc[i] == -1) {
+                dfs(i, -1, disc, low, timer, graph, articulationPoint);
+            }
+        }
+
+        // Collect articulation points
+        List<Integer> result = new ArrayList<>();
+
+        for (int i = 0; i < n; i++) {
+            if (articulationPoint[i]) {
+                result.add(i);
+            }
+        }
+
+        return result;
+    }
+
+    private void dfs(
+            int node,
+            int parent,
+            int[] disc,
+            int[] low,
+            int[] timer,
+            Map<Integer, List<Integer>> graph,
+            boolean[] articulationPoint) {
+
+        // Set discovery and lowest discovery time
+        disc[node] = timer[0];
+        low[node] = timer[0];
+        timer[0]++;
+
+        int children = 0;
+
+        // Explore neighbours
+        for (int neighbour : graph.get(node)) {
+
+            // Ignore the DFS parent edge
+            if (neighbour == parent) {
+                continue;
+            }
+
+            if (disc[neighbour] == -1) {
+
+                // Tree edge: discover a new node
+                children++;
+
+                dfs(
+                        neighbour,
+                        node,
+                        disc,
+                        low,
+                        timer,
+                        graph,
+                        articulationPoint
+                );
+
+                // Propagate lowest reachable discovery time
+                low[node] = Math.min(low[node], low[neighbour]);
+
+                // Non-root articulation point condition
+                if (parent != -1 && low[neighbour] >= disc[node]) {
+                    articulationPoint[node] = true;
+                }
+
+            } else {
+
+                // Back edge: update using neighbour's discovery time
+                low[node] = Math.min(low[node], disc[neighbour]);
+            }
+        }
+
+        // Root articulation point condition
+        if (parent == -1 && children > 1) {
+            articulationPoint[node] = true;
+        }
+    }
 }
+
