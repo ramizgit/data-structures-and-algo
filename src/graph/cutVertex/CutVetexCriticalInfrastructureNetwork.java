@@ -41,7 +41,7 @@ Requirements
 
 import java.util.*;
 
-public class CriticalInfrastructureNetwork {
+public class CutVetexCriticalInfrastructureNetwork {
 
     /*
     Time Complexity:
