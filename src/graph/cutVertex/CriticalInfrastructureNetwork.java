@@ -60,6 +60,31 @@ public class CriticalInfrastructureNetwork {
 
     public List<Integer> findArticulationPoints(int n, int[][] edges) {
 
+        /*
+         * ARTICULATION POINT – Modified Tarjan's DFS (Low-Link Algorithm)
+         *
+         * - Similar to Tarjan's SCC: uses discovery time (disc[]) and low-link (low[]).
+         * - Unlike SCC, works on an UNDIRECTED graph; no stack or inStack[] needed.
+         *
+         * - disc[node]: Discovery time of the node.
+         * - low[node]: Earliest discovered node reachable from its DFS subtree
+         *              using tree edges and back edges.
+         *
+         * NON-ROOT CONDITION:
+         * low[child] >= disc[node]
+         * -> Child's subtree cannot reach an ancestor of the current node.
+         * -> Removing current node disconnects that subtree.
+         * -> Therefore, current node is an articulation point.
+         *
+         * ROOT CONDITION:
+         * parent == -1 && children > 1
+         * -> Root has multiple independent DFS subtrees.
+         * -> Removing root disconnects those subtrees.
+         *
+         * TIME: O(V + E)
+         * SPACE: O(V + E)
+         */
+
         // Initialize graph as adjacency list
         Map<Integer, List<Integer>> graph = new HashMap<>();
         for (int i = 0; i < n; i++) {
@@ -146,6 +171,11 @@ public class CriticalInfrastructureNetwork {
         }
 
         // Root articulation point condition
+        // Count DFS tree children, NOT direct graph neighbours.
+        // A neighbour is counted as a child only if it was unvisited
+        // and DFS actually recursed into it.
+        // Root with more than 1 DFS child => removing root disconnects
+        // the independent DFS subtrees.
         if (parent == -1 && children > 1) {
             //Root is an articulation point only if it has more than one DFS child.
             articulationPoint[node] = true;
