@@ -66,7 +66,7 @@ Write a function that takes this matrix as input and returns the path so you sta
             return;
         }
 
-        //step1 - multi source bfs from zombie cells to calculate all other cells safety factor
+        //step 1 - multi source bfs from all zombie cells to calculate all other cells safety factor
         int m = grid.length;
         int n = grid[0].length;
 
@@ -87,10 +87,10 @@ Write a function that takes this matrix as input and returns the path so you sta
 
         int[][] zombie = getGridWithZombieFactor(grid, m, n); //grid to hold how much distance each cell are from zombie cells
 
-        //step2 - binary search to find path with max safety
+        //step 2 - binary search to find maximum achievable safety factor
         int maxSafety = maxSafetyFactor(zombie, m, n, grid, sr, sc, gr, gc);
 
-        //step3 - final bfs only considering cells with max safety factor from step 2
+        //step 3 - final BFS to find the shortest path while maintaining that maximum safety from step 2
         int shortest = shortestPathWithSafetyK(zombie, maxSafety, sr, sc, gr, gc, m, n);
 
         System.out.println("shortest path len = " + shortest);

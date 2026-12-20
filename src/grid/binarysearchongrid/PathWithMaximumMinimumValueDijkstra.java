@@ -1,4 +1,4 @@
-package consistenthashing.grid.binarysearchongrid;
+package grid.binarysearchongrid;
 
 import java.util.*;
 
@@ -80,4 +80,3 @@ public class PathWithMaximumMinimumValueDijkstra {
         }
     }
 }
-;
