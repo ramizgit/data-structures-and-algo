@@ -56,11 +56,12 @@ public class CriticalInfrastructureNetwork {
     Overall              : O(V + E)
     */
 
+    //todo : practice
+
     public List<Integer> findArticulationPoints(int n, int[][] edges) {
 
         // Initialize graph as adjacency list
         Map<Integer, List<Integer>> graph = new HashMap<>();
-
         for (int i = 0; i < n; i++) {
             graph.put(i, new ArrayList<>());
         }
@@ -104,14 +105,7 @@ public class CriticalInfrastructureNetwork {
         return result;
     }
 
-    private void dfs(
-            int node,
-            int parent,
-            int[] disc,
-            int[] low,
-            int[] timer,
-            Map<Integer, List<Integer>> graph,
-            boolean[] articulationPoint) {
+    private void dfs(int node, int parent, int[] disc, int[] low, int[] timer, Map<Integer, List<Integer>> graph, boolean[] articulationPoint) {
 
         // Set discovery and lowest discovery time
         disc[node] = timer[0];
@@ -133,26 +127,18 @@ public class CriticalInfrastructureNetwork {
                 // Tree edge: discover a new node
                 children++;
 
-                dfs(
-                        neighbour,
-                        node,
-                        disc,
-                        low,
-                        timer,
-                        graph,
-                        articulationPoint
-                );
+                dfs(neighbour, node, disc, low, timer, graph, articulationPoint);
 
                 // Propagate lowest reachable discovery time
                 low[node] = Math.min(low[node], low[neighbour]);
 
                 // Non-root articulation point condition
                 if (parent != -1 && low[neighbour] >= disc[node]) {
+                    //If my child's subtree cannot escape above me, removing me disconnects that subtree.
                     articulationPoint[node] = true;
                 }
 
             } else {
-
                 // Back edge: update using neighbour's discovery time
                 low[node] = Math.min(low[node], disc[neighbour]);
             }
@@ -160,6 +146,7 @@ public class CriticalInfrastructureNetwork {
 
         // Root articulation point condition
         if (parent == -1 && children > 1) {
+            //Root is an articulation point only if it has more than one DFS child.
             articulationPoint[node] = true;
         }
     }
