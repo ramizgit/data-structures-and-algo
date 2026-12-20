@@ -1,5 +1,5 @@
 
-package graph.cutVertex;
+package graph.scc.cutVertex;
 
 import java.util.*;
 

@@ -79,7 +79,7 @@ public class TarjanSCCAlgorithm {
             }else if(inStack[neighbour]){
                 //back edge found [Edge pointing to an ancestor in DFS tree]
                 //back edge to an ancestor → update low[node] with neighbour's discovery time
-                low[node] = Math.min(low[node], disc[neighbour]);
+                low[node] = Math.min(low[node], disc[neighbour]); //Only consider an already-visited neighbour if it is still on the SCC stack
             }
 
             /*

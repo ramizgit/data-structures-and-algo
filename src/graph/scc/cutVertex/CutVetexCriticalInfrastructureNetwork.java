@@ -1,4 +1,4 @@
-package graph.cutVertex;
+package graph.scc.cutVertex;
 
 /*
 Problem: Critical Infrastructure Network
@@ -166,7 +166,7 @@ public class CutVetexCriticalInfrastructureNetwork {
 
             } else {
                 // Back edge: update using neighbour's discovery time
-                low[node] = Math.min(low[node], disc[neighbour]);
+                low[node] = Math.min(low[node], disc[neighbour]); //When DFS encounters an already-visited neighbour (other than its parent), that edge is a back edge or an already explored connection in the DFS tree.
             }
         }
 
