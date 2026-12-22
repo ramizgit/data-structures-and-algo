@@ -35,7 +35,7 @@ public class PathWithMaximumMinimumValueDijkstra {
 
             State curr = maxheap.poll();
 
-            //staleness check
+            //staleness check (remember : we need to maximise the score)
             if(curr.maxScore < score[curr.row][curr.col]){
                 continue; //stale entry
             }
