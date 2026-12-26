@@ -34,7 +34,7 @@ public class GasStation {
 
         int start = 0;
         int tank = 0;
-        int total = 0;
+        int total = 0; //to check whether the entire circuit has enough fuel overall
 
         for (int i = 0; i < gas.length; i++) {
 
@@ -50,6 +50,10 @@ public class GasStation {
             }
         }
 
+        /*
+        - If total < 0, completing the circuit is impossible.
+        - If total >= 0, a valid starting station exists, and your greedy algorithm identifies it.
+         */
         return total >= 0 ? start : -1;
     }
 }
